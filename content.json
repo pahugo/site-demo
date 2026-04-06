@@ -1,0 +1,85 @@
+{
+  "nav": {
+    "liens": [
+      { "label": "Services", "href": "#services" },
+      { "label": "Réalisations", "href": "#realisations" },
+      { "label": "À propos", "href": "#apropos" },
+      { "label": "Contact", "href": "#contact" }
+    ],
+    "cta": "Devis gratuit"
+  },
+  "hero": {
+    "titre": "Électricien agréé",
+    "sous_titre": "Interventions rapides pour particuliers et professionnels",
+    "cta_principal": "Demander un devis",
+    "cta_secondaire": "Nos services"
+  },
+  "services": {
+    "titre": "Nos prestations",
+    "sous_titre": "Du dépannage d'urgence à l'installation complète",
+    "items": [
+      {
+        "titre": "Installation électrique",
+        "description": "Mise aux normes NF C 15-100, tableau électrique, prises et éclairage.",
+        "icone": "⚡"
+      },
+      {
+        "titre": "Dépannage urgent",
+        "description": "Intervention sous 2h sur Strasbourg et ses environs, 7j/7.",
+        "icone": "🔧"
+      },
+      {
+        "titre": "Bornes de recharge",
+        "description": "Installation de bornes IRVE pour véhicules électriques à domicile.",
+        "icone": "🔌"
+      },
+      {
+        "titre": "Domotique",
+        "description": "Maison connectée, volets roulants, alarme, gestion de l'éclairage.",
+        "icone": "🏠"
+      },
+      {
+        "titre": "Éclairage LED",
+        "description": "Remplacement et conception d'éclairages économiques et design.",
+        "icone": "💡"
+      },
+      {
+        "titre": "Diagnostic électrique",
+        "description": "Bilan complet de votre installation, rapport détaillé et devis.",
+        "icone": "📋"
+      }
+    ]
+  },
+  "realisations": {
+    "titre": "Quelques réalisations",
+    "sous_titre": "Des projets variés pour particuliers et professionnels",
+    "items": [
+      { "label": "Rénovation complète villa – Illkirch", "categorie": "Rénovation" },
+      { "label": "Installation tableau 3x400V – Entrepôt logistique", "categorie": "Professionnel" },
+      { "label": "10 bornes IRVE – Résidence Les Acacias", "categorie": "Borne recharge" },
+      { "label": "Domotique KNX – Maison individuelle Ostwald", "categorie": "Domotique" },
+      { "label": "Éclairage show-room – Boutique centre-ville", "categorie": "Commerce" },
+      { "label": "Mise aux normes – Immeuble 8 appartements", "categorie": "Copropriété" }
+    ]
+  },
+  "apropos": {
+    "titre": "Martin Électricité depuis 2008",
+    "texte": "Entreprise familiale fondée par Thomas Martin, nous intervenons depuis plus de 15 ans sur Strasbourg et l'Alsace. Notre équipe de 6 électriciens qualifiés RGE réalise tous types de travaux électriques dans les règles de l'art, avec un souci constant de la qualité et du respect des délais.",
+    "certification": "Certifié RGE Qualifelec",
+    "experience": "15 ans d'expérience",
+    "clients": "+800 clients satisfaits"
+  },
+  "contact": {
+    "titre": "Contactez-nous",
+    "sous_titre": "Devis gratuit sous 24h",
+    "form_nom": "Votre nom",
+    "form_email": "Votre email",
+    "form_telephone": "Votre téléphone",
+    "form_message": "Décrivez votre projet",
+    "form_cta": "Envoyer ma demande",
+    "gmaps_label": "↗ Voir sur Google Maps"
+  },
+  "footer": {
+    "copyright": "© 2026 Martin Électricité — SIRET"
+  }
+}
