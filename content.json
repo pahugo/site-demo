@@ -23,8 +23,8 @@
   "hero": {
     "titre": "Électricien agréé",
     "sous_titre": "Interventions rapides pour particuliers et professionnels",
-    "cta_principal": "Demander un devis",
-    "cta_secondaire": "Nos services"
+    "cta_principal": "Coucou",
+    "cta_secondaire": "Nos services2"
   },
   "services": {
     "titre": "Nos prestations",
