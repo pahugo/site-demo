@@ -1,10 +1,22 @@
 {
   "nav": {
     "liens": [
-      { "label": "Services", "href": "#services" },
-      { "label": "Réalisations", "href": "#realisations" },
-      { "label": "À propos", "href": "#apropos" },
-      { "label": "Contact", "href": "#contact" }
+      {
+        "label": "Services",
+        "href": "#services"
+      },
+      {
+        "label": "Réalisations",
+        "href": "#realisations"
+      },
+      {
+        "label": "À propos",
+        "href": "#apropos"
+      },
+      {
+        "label": "Contact",
+        "href": "#contact"
+      }
     ],
     "cta": "Devis gratuit"
   },
@@ -54,12 +66,30 @@
     "titre": "Quelques réalisations",
     "sous_titre": "Des projets variés pour particuliers et professionnels",
     "items": [
-      { "label": "Rénovation complète villa – Illkirch", "categorie": "Rénovation" },
-      { "label": "Installation tableau 3x400V – Entrepôt logistique", "categorie": "Professionnel" },
-      { "label": "10 bornes IRVE – Résidence Les Acacias", "categorie": "Borne recharge" },
-      { "label": "Domotique KNX – Maison individuelle Ostwald", "categorie": "Domotique" },
-      { "label": "Éclairage show-room – Boutique centre-ville", "categorie": "Commerce" },
-      { "label": "Mise aux normes – Immeuble 8 appartements", "categorie": "Copropriété" }
+      {
+        "label": "Rénovation complète villa – Illkirch",
+        "categorie": "Rénovation"
+      },
+      {
+        "label": "Installation tableau 3x400V – Entrepôt logistique",
+        "categorie": "Professionnel"
+      },
+      {
+        "label": "10 bornes IRVE – Résidence Les Acacias",
+        "categorie": "Borne recharge"
+      },
+      {
+        "label": "Domotique KNX – Maison individuelle Ostwald",
+        "categorie": "Domotique"
+      },
+      {
+        "label": "Éclairage show-room – Boutique centre-ville",
+        "categorie": "Commerce"
+      },
+      {
+        "label": "Mise aux normes – Immeuble 8 appartements",
+        "categorie": "Copropriété"
+      }
     ]
   },
   "apropos": {
@@ -74,12 +104,9 @@
     "sous_titre": "Devis gratuit sous 24h",
     "form_nom": "Votre nom",
     "form_email": "Votre email",
-    "form_telephone": "Votre téléphone",
-    "form_message": "Décrivez votre projet",
-    "form_cta": "Envoyer ma demande",
-    "gmaps_label": "↗ Voir sur Google Maps"
+    "form_cta": "Envoyer la demande"
   },
   "footer": {
-    "copyright": "© 2026 Martin Électricité — SIRET"
+    "copyright": "© 2024 Martin Électricité – Tous droits réservés"
   }
 }
