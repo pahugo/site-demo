@@ -1,0 +1,54 @@
+{
+  "global": { "label": "Tout le site", "elements": ["header", "footer"] },
+  "header": {
+    "label": "Navigation",
+    "fichier": "src/layouts/Base.astro",
+    "champs_config": ["nom", "telephone"],
+    "champs_content": ["nav.liens", "nav.cta"]
+  },
+  "footer": {
+    "label": "Pied de page",
+    "fichier": "src/pages/index.astro",
+    "champs_config": ["siret"],
+    "champs_content": ["footer.copyright"]
+  },
+  "pages": [
+    {
+      "slug": "accueil",
+      "label": "Page d'accueil",
+      "fichier": "src/pages/index.astro",
+      "sections": [
+        {
+          "id": "hero",
+          "label": "Hero",
+          "champs_config": ["telephone", "telephone_href", "horaires", "zone_intervention"],
+          "champs_content": ["hero.titre", "hero.sous_titre", "hero.cta_principal", "hero.cta_secondaire"]
+        },
+        {
+          "id": "services",
+          "label": "Services",
+          "champs_config": [],
+          "champs_content": ["services.titre", "services.sous_titre", "services.items"]
+        },
+        {
+          "id": "realisations",
+          "label": "Réalisations",
+          "champs_config": [],
+          "champs_content": ["realisations.titre", "realisations.sous_titre", "realisations.items"]
+        },
+        {
+          "id": "apropos",
+          "label": "À propos",
+          "champs_config": [],
+          "champs_content": ["apropos.titre", "apropos.texte", "apropos.certification", "apropos.experience", "apropos.clients"]
+        },
+        {
+          "id": "contact",
+          "label": "Contact",
+          "champs_config": ["telephone", "telephone_href", "email", "adresse_ligne1", "adresse_ville", "google_maps_url", "horaires"],
+          "champs_content": ["contact.titre", "contact.sous_titre", "contact.form_cta"]
+        }
+      ]
+    }
+  ]
+}
