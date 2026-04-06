@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro'
+import config from '../../config.json'
+import content from '../../content.json'
+---
+
+<Base>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo">{config.nom}</a>
+      <div class="nav-links">
+        {content.nav.liens.map((lien) => (
+          <a href={lien.href}>{lien.label}</a>
+        ))}
+      </div>
+      <a href="#contact" class="btn btn-primary">{content.nav.cta}</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge">{config.zone_intervention}</div>
+      <h1>{content.hero.titre}<br /><span class="hero-accent">{content.hero.sous_titre}</span></h1>
+      <p class="hero-sub">{config.horaires}</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary btn-lg">{content.hero.cta_principal}</a>
+        <a href="#services" class="btn btn-outline btn-lg">{content.hero.cta_secondaire}</a>
+      </div>
+      <a href={config.telephone_href} class="hero-tel">{config.telephone}</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>{content.services.titre}</h2>
+        <p>{content.services.sous_titre}</p>
+      </div>
+      <div class="services-grid">
+        {content.services.items.map((s) => (
+          <div class="service-card">
+            <div class="service-icon">{s.icone}</div>
+            <h3>{s.titre}</h3>
+            <p>{s.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Réalisations -->
+  <section id="realisations" class="section section-dark">
+    <div class="container">
+      <div class="section-header section-header-light">
+        <h2>{content.realisations.titre}</h2>
+        <p>{content.realisations.sous_titre}</p>
+      </div>
+      <div class="realisations-list">
+        {content.realisations.items.map((r) => (
+          <div class="realisation-item">
+            <span class="realisation-cat">{r.categorie}</span>
+            <span class="realisation-label">{r.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- À propos -->
+  <section id="apropos" class="section section-light">
+    <div class="container apropos-grid">
+      <div class="apropos-text">
+        <h2>{content.apropos.titre}</h2>
+        <p>{content.apropos.texte}</p>
+        <div class="apropos-stats">
+          <div class="stat"><strong>{content.apropos.experience}</strong><span>d'expérience</span></div>
+          <div class="stat"><strong>{content.apropos.clients}</strong><span>clients satisfaits</span></div>
+          <div class="stat"><strong>{content.apropos.certification}</strong><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section section-dark">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>{content.contact.titre}</h2>
+        <p class="contact-sub">{content.contact.sous_titre}</p>
+        <div class="info-items">
+          <div class="info-item">
+            <strong>Téléphone</strong>
+            <a href={config.telephone_href}>{config.telephone}</a>
+          </div>
+          <div class="info-item">
+            <strong>Email</strong>
+            <a href={`mailto:${config.email}`}>{config.email}</a>
+          </div>
+          <div class="info-item">
+            <strong>Adresse</strong>
+            <a href={config.google_maps_url} target="_blank">{config.adresse_ligne1}<br />{config.adresse_ville}</a>
+          </div>
+          <div class="info-item">
+            <strong>Horaires</strong>
+            <span>{config.horaires}</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form>
+          <input type="text" placeholder={content.contact.form_nom} required />
+          <input type="email" placeholder={content.contact.form_email} required />
+          <input type="tel" placeholder={content.contact.form_telephone} />
+          <textarea placeholder={content.contact.form_message} rows={5} required></textarea>
+          <button type="submit" class="btn btn-primary btn-full">{content.contact.form_cta}</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>{content.footer.copyright.replace('SIRET', config.siret)}</span>
+      <div class="footer-links">
+        <a href={config.instagram_url} target="_blank">Instagram</a>
+        <a href={config.facebook_url} target="_blank">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+</Base>
