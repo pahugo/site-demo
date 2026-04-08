@@ -17,4 +17,192 @@ const { title, description } = Astro.props
 <body>
   <slot />
 </body>
+<script>
+  // CMSIA Live Preview — Ne pas modifier ce script
+  if (window.self !== window.top) {
+    const tooltip = document.createElement('div')
+    tooltip.style.cssText = 'position:fixed;z-index:99999;background:#2563eb;color:#fff;font-size:11px;font-family:monospace;padding:3px 8px;border-radius:4px;pointer-events:none;display:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.2)'
+    document.body.appendChild(tooltip)
+
+    let currentHighlight: Element | null = null
+
+    function findEditable(target: Element | null): Element | null {
+      if (!target) return null
+      const list = target.closest('[data-list]')
+      if (list) return list
+      return target.closest('[data-key]') ?? target.closest('[data-html]') ?? target.closest('[data-src]') ?? target.closest('[data-bg]') ?? null
+    }
+    function editableKey(el: Element): string {
+      return el.getAttribute('data-key') ?? el.getAttribute('data-html') ?? el.getAttribute('data-src') ?? el.getAttribute('data-list') ?? el.getAttribute('data-bg') ?? ''
+    }
+
+    document.addEventListener('mouseover', (e) => {
+      const el = findEditable(e.target as Element)
+      if (el === currentHighlight) return
+      if (currentHighlight) {
+        ;(currentHighlight as HTMLElement).style.outline = ''
+        ;(currentHighlight as HTMLElement).style.outlineOffset = ''
+      }
+      if (!el) { tooltip.style.display = 'none'; currentHighlight = null; return }
+      currentHighlight = el
+      ;(el as HTMLElement).style.outline = '2px solid #2563eb'
+      ;(el as HTMLElement).style.outlineOffset = '2px'
+      tooltip.textContent = editableKey(el).replace('content.', '').replace('config.', '')
+      tooltip.style.display = 'block'
+    })
+
+    document.addEventListener('mousemove', (e) => {
+      if (tooltip.style.display === 'none') return
+      tooltip.style.left = (e.clientX + 12) + 'px'
+      tooltip.style.top = (e.clientY + 12) + 'px'
+    })
+
+    document.addEventListener('mouseout', (e) => {
+      const el = findEditable(e.target as Element)
+      if (el && el === currentHighlight) {
+        ;(el as HTMLElement).style.outline = ''
+        ;(el as HTMLElement).style.outlineOffset = ''
+        currentHighlight = null
+      }
+      tooltip.style.display = 'none'
+    })
+
+    document.addEventListener('click', (e) => {
+      const el = findEditable(e.target as Element)
+      if (!el) return
+      e.preventDefault()
+      const key = editableKey(el)
+
+      if (el.hasAttribute('data-list')) {
+        const listKey = el.getAttribute('data-list')!
+        const target = e.target as Element
+        const directChild = Array.from(el.children).find(child => child.contains(target))
+        if (directChild) {
+          const index = Array.from(el.children).indexOf(directChild)
+          window.parent.postMessage({ type: 'cmsia-click', key: listKey, listIndex: index }, '*')
+          return
+        }
+        window.parent.postMessage({ type: 'cmsia-click', key: listKey }, '*')
+        return
+      }
+
+      window.parent.postMessage({ type: 'cmsia-click', key }, '*')
+    })
+
+    window.addEventListener('message', (e) => {
+      if (!e.data) return
+
+      if (e.data.type === 'cmsia-demo') {
+        if (e.data.action === 'show-equipe') {
+          const s = document.getElementById('demo-equipe')
+          if (s) { s.style.display = 'block'; s.scrollIntoView({ behavior: 'smooth' }) }
+        }
+        if (e.data.action === 'change-color' && e.data.color) {
+          document.documentElement.style.setProperty('--accent', e.data.color)
+        }
+        return
+      }
+
+      if (e.data.type === 'cmsia-scroll') {
+        const el = document.getElementById(e.data.sectionId)
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 80
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+        }
+        return
+      }
+
+      if (e.data.type === 'cmsia-highlight') {
+        const prev = document.querySelector('[data-cmsia-active]')
+        if (prev) {
+          ;(prev as HTMLElement).style.outline = ''
+          ;(prev as HTMLElement).style.outlineOffset = ''
+          prev.removeAttribute('data-cmsia-active')
+        }
+        const key = e.data.key as string
+        if (!key) return
+        const sel = `[data-key="${key}"],[data-html="${key}"],[data-src="${key}"],[data-bg="${key}"],[data-list="${key}"]`
+        const target = document.querySelector(sel)
+        if (target) {
+          ;(target as HTMLElement).style.outline = '2px solid #8b5cf6'
+          ;(target as HTMLElement).style.outlineOffset = '2px'
+          target.setAttribute('data-cmsia-active', '1')
+          const top = target.getBoundingClientRect().top + window.scrollY - 120
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+          setTimeout(() => {
+            if (target.hasAttribute('data-cmsia-active')) {
+              ;(target as HTMLElement).style.outline = ''
+              ;(target as HTMLElement).style.outlineOffset = ''
+              target.removeAttribute('data-cmsia-active')
+            }
+          }, 2000)
+        }
+        return
+      }
+
+      if (e.data.type !== 'cmsia-preview') return
+      const { content, config } = e.data
+
+      function resolve(keyPath: string, content: unknown, config: unknown) {
+        const [source, ...parts] = keyPath.split('.')
+        const data = source === 'content' ? content : source === 'config' ? config : null
+        if (!data) return undefined
+        return parts.reduce((acc: unknown, k: string) => (acc as Record<string, unknown>)?.[k], data as unknown)
+      }
+
+      document.querySelectorAll('[data-key]').forEach((el) => {
+        const value = resolve(el.getAttribute('data-key')!, content, config)
+        if (typeof value === 'string' && (el as HTMLElement).children.length === 0) {
+          el.textContent = value
+        }
+      })
+
+      document.querySelectorAll('[data-html]').forEach((el) => {
+        const value = resolve(el.getAttribute('data-html')!, content, config)
+        if (typeof value === 'string') {
+          (el as HTMLElement).innerHTML = value
+        }
+      })
+
+      document.querySelectorAll('[data-src]').forEach((el) => {
+        const value = resolve(el.getAttribute('data-src')!, content, config)
+        if (typeof value === 'string') {
+          (el as HTMLImageElement).src = value
+        }
+      })
+
+      document.querySelectorAll('[data-list]').forEach((container) => {
+        const keyPath = container.getAttribute('data-list')!
+        const items = resolve(keyPath, content, config)
+        if (!Array.isArray(items)) return
+        const hContainer = container as HTMLElement
+        if (!hContainer.dataset._tpl) {
+          const first = hContainer.children[0]
+          if (!first) return
+          hContainer.dataset._tpl = first.outerHTML
+        }
+        const tplHTML = hContainer.dataset._tpl!
+        hContainer.innerHTML = ''
+        items.forEach((item: Record<string, unknown>) => {
+          const wrapper = document.createElement('div')
+          wrapper.innerHTML = tplHTML
+          const el = wrapper.firstElementChild!
+          const dfFields = [...el.querySelectorAll('[data-field]')]
+          if (el.hasAttribute('data-field')) dfFields.unshift(el)
+          dfFields.forEach((field) => {
+            const key = field.getAttribute('data-field')!
+            const val = item[key]
+            if (val === undefined) return
+            if (field.tagName === 'IMG') {
+              (field as HTMLImageElement).src = String(val)
+            } else {
+              field.textContent = String(val)
+            }
+          })
+          hContainer.appendChild(el)
+        })
+      })
+    })
+  }
+</script>
 </html>

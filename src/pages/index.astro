@@ -9,27 +9,31 @@ import content from '../../content.json'
   <!-- Nav -->
   <nav class="nav">
     <div class="container nav-inner">
-      <a href="/" class="logo">{config.nom}</a>
+      <a href="/" class="logo" data-key="config.nom">{config.nom}</a>
       <div class="nav-links">
         {content.nav.liens.map((lien) => (
           <a href={lien.href}>{lien.label}</a>
         ))}
       </div>
-      <a href="#contact" class="btn btn-primary">{content.nav.cta}</a>
+      <a href="#contact" class="btn btn-primary" data-key="content.nav.cta">{content.nav.cta}</a>
     </div>
   </nav>
 
   <!-- Hero -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="container hero-inner">
-      <div class="hero-badge">{config.zone_intervention}</div>
-      <h1>{content.hero.titre}<br /><span class="hero-accent">{content.hero.sous_titre}</span></h1>
-      <p class="hero-sub">{config.horaires}</p>
+      <div class="hero-badge" data-key="config.zone_intervention">{config.zone_intervention}</div>
+      <h1>
+        <span data-key="content.hero.titre">{content.hero.titre}</span>
+        <br />
+        <span class="hero-accent" data-key="content.hero.sous_titre">{content.hero.sous_titre}</span>
+      </h1>
+      <p class="hero-sub" data-key="config.horaires">{config.horaires}</p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary btn-lg">{content.hero.cta_principal}</a>
-        <a href="#services" class="btn btn-outline btn-lg">{content.hero.cta_secondaire}</a>
+        <a href="#contact" class="btn btn-primary btn-lg" data-key="content.hero.cta_principal">{content.hero.cta_principal}</a>
+        <a href="#services" class="btn btn-outline btn-lg" data-key="content.hero.cta_secondaire">{content.hero.cta_secondaire}</a>
       </div>
-      <a href={config.telephone_href} class="hero-tel">{config.telephone}</a>
+      <a href={config.telephone_href} class="hero-tel" data-key="config.telephone">{config.telephone}</a>
     </div>
   </section>
 
@@ -37,15 +41,15 @@ import content from '../../content.json'
   <section id="services" class="section section-light">
     <div class="container">
       <div class="section-header">
-        <h2>{content.services.titre}</h2>
-        <p>{content.services.sous_titre}</p>
+        <h2 data-key="content.services.titre">{content.services.titre}</h2>
+        <p data-key="content.services.sous_titre">{content.services.sous_titre}</p>
       </div>
-      <div class="services-grid">
+      <div class="services-grid" data-list="content.services.items">
         {content.services.items.map((s) => (
           <div class="service-card">
-            <div class="service-icon">{s.icone}</div>
-            <h3>{s.titre}</h3>
-            <p>{s.description}</p>
+            <div class="service-icon" data-field="icone">{s.icone}</div>
+            <h3 data-field="titre">{s.titre}</h3>
+            <p data-field="description">{s.description}</p>
           </div>
         ))}
       </div>
@@ -56,14 +60,14 @@ import content from '../../content.json'
   <section id="realisations" class="section section-dark">
     <div class="container">
       <div class="section-header section-header-light">
-        <h2>{content.realisations.titre}</h2>
-        <p>{content.realisations.sous_titre}</p>
+        <h2 data-key="content.realisations.titre">{content.realisations.titre}</h2>
+        <p data-key="content.realisations.sous_titre">{content.realisations.sous_titre}</p>
       </div>
-      <div class="realisations-list">
+      <div class="realisations-list" data-list="content.realisations.items">
         {content.realisations.items.map((r) => (
           <div class="realisation-item">
-            <span class="realisation-cat">{r.categorie}</span>
-            <span class="realisation-label">{r.label}</span>
+            <span class="realisation-cat" data-field="categorie">{r.categorie}</span>
+            <span class="realisation-label" data-field="label">{r.label}</span>
           </div>
         ))}
       </div>
@@ -74,12 +78,12 @@ import content from '../../content.json'
   <section id="apropos" class="section section-light">
     <div class="container apropos-grid">
       <div class="apropos-text">
-        <h2>{content.apropos.titre}</h2>
-        <p set:html={content.apropos.texte} />
+        <h2 data-key="content.apropos.titre">{content.apropos.titre}</h2>
+        <p data-html="content.apropos.texte" set:html={content.apropos.texte} />
         <div class="apropos-stats">
-          <div class="stat"><strong>{content.apropos.experience}</strong><span>d'expérience</span></div>
-          <div class="stat"><strong>{content.apropos.clients}</strong><span>clients satisfaits</span></div>
-          <div class="stat"><strong>{content.apropos.certification}</strong></div>
+          <div class="stat"><strong data-key="content.apropos.experience">{content.apropos.experience}</strong><span>d'expérience</span></div>
+          <div class="stat"><strong data-key="content.apropos.clients">{content.apropos.clients}</strong><span>clients satisfaits</span></div>
+          <div class="stat"><strong data-key="content.apropos.certification">{content.apropos.certification}</strong></div>
         </div>
       </div>
     </div>
@@ -116,16 +120,16 @@ import content from '../../content.json'
   <section id="contact" class="section section-dark">
     <div class="container contact-grid">
       <div class="contact-info">
-        <h2>{content.contact.titre}</h2>
-        <p class="contact-sub">{content.contact.sous_titre}</p>
+        <h2 data-key="content.contact.titre">{content.contact.titre}</h2>
+        <p class="contact-sub" data-key="content.contact.sous_titre">{content.contact.sous_titre}</p>
         <div class="info-items">
           <div class="info-item">
             <strong>Téléphone</strong>
-            <a href={config.telephone_href}>{config.telephone}</a>
+            <a href={config.telephone_href} data-key="config.telephone">{config.telephone}</a>
           </div>
           <div class="info-item">
             <strong>Email</strong>
-            <a href={`mailto:${config.email}`}>{config.email}</a>
+            <a href={`mailto:${config.email}`} data-key="config.email">{config.email}</a>
           </div>
           <div class="info-item">
             <strong>Adresse</strong>
@@ -133,7 +137,7 @@ import content from '../../content.json'
           </div>
           <div class="info-item">
             <strong>Horaires</strong>
-            <span>{config.horaires}</span>
+            <span data-key="config.horaires">{config.horaires}</span>
           </div>
         </div>
       </div>
@@ -143,7 +147,7 @@ import content from '../../content.json'
           <input type="email" placeholder={content.contact.form_email} required />
           <input type="tel" placeholder={content.contact.form_telephone} />
           <textarea placeholder={content.contact.form_message} rows={5} required></textarea>
-          <button type="submit" class="btn btn-primary btn-full">{content.contact.form_cta}</button>
+          <button type="submit" class="btn btn-primary btn-full" data-key="content.contact.form_cta">{content.contact.form_cta}</button>
         </form>
       </div>
     </div>
@@ -152,25 +156,12 @@ import content from '../../content.json'
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span>{content.footer.copyright.replace('SIRET', config.siret)}</span>
+      <span data-key="content.footer.copyright">{content.footer.copyright.replace('SIRET', config.siret)}</span>
       <div class="footer-links">
         <a href={config.instagram_url} target="_blank">Instagram</a>
         <a href={config.facebook_url} target="_blank">Facebook</a>
       </div>
     </div>
   </footer>
-
-  <script is:inline>
-    window.addEventListener('message', function(e) {
-      if (!e.data || e.data.type !== 'cmsia-demo') return
-      if (e.data.action === 'show-equipe') {
-        var s = document.getElementById('demo-equipe')
-        if (s) { s.style.display = 'block'; s.scrollIntoView({ behavior: 'smooth' }) }
-      }
-      if (e.data.action === 'change-color' && e.data.color) {
-        document.documentElement.style.setProperty('--accent', e.data.color)
-      }
-    })
-  </script>
 
 </Base>
