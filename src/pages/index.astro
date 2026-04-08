@@ -79,7 +79,34 @@ import content from '../../content.json'
         <div class="apropos-stats">
           <div class="stat"><strong>{content.apropos.experience}</strong><span>d'expérience</span></div>
           <div class="stat"><strong>{content.apropos.clients}</strong><span>clients satisfaits</span></div>
-          <div class="stat"><strong>{content.apropos.certification}</strong><span></span></div>
+          <div class="stat"><strong>{content.apropos.certification}</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Équipe (section cachée, révélée via démo IA) -->
+  <section id="demo-equipe" class="section section-light" style="display:none">
+    <div class="container">
+      <div class="section-header">
+        <h2>Notre équipe</h2>
+        <p>8 électriciens certifiés RGE à votre service depuis 2008</p>
+      </div>
+      <div class="equipe-grid">
+        <div class="equipe-card">
+          <div class="equipe-avatar">👷</div>
+          <h3>Thomas Martin</h3>
+          <p>Gérant — Électricien RGE</p>
+        </div>
+        <div class="equipe-card">
+          <div class="equipe-avatar">⚡</div>
+          <h3>Équipe terrain</h3>
+          <p>7 électriciens qualifiés NF C 15-100</p>
+        </div>
+        <div class="equipe-card">
+          <div class="equipe-avatar">📋</div>
+          <h3>Bureau d'études</h3>
+          <p>Devis, planification et suivi de chantier</p>
         </div>
       </div>
     </div>
@@ -132,5 +159,18 @@ import content from '../../content.json'
       </div>
     </div>
   </footer>
+
+  <script is:inline>
+    window.addEventListener('message', function(e) {
+      if (!e.data || e.data.type !== 'cmsia-demo') return
+      if (e.data.action === 'show-equipe') {
+        var s = document.getElementById('demo-equipe')
+        if (s) { s.style.display = 'block'; s.scrollIntoView({ behavior: 'smooth' }) }
+      }
+      if (e.data.action === 'change-color' && e.data.color) {
+        document.documentElement.style.setProperty('--accent', e.data.color)
+      }
+    })
+  </script>
 
 </Base>

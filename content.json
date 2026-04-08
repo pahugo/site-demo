@@ -95,15 +95,17 @@
   "apropos": {
     "titre": "Martin Électricité depuis 2008",
     "texte": "Entreprise familiale fondée par Thomas Martin, nous intervenons depuis plus de 15 ans sur Strasbourg et l'Alsace. Notre équipe de 6 électriciens qualifiés RGE réalise tous types de travaux électriques dans les règles de l'art, avec un souci constant de la qualité et du respect des délais.",
-    "certification": "Certifié RGE Qualifelec",
-    "experience": "15 ans d'expérience",
-    "clients": "+800 clients satisfaits"
+    "certification": "RGE Qualifelec",
+    "experience": "15 ans",
+    "clients": "+800"
   },
   "contact": {
     "titre": "Contactez-nous",
     "sous_titre": "Devis gratuit sous 24h",
     "form_nom": "Votre nom",
     "form_email": "Votre email",
+    "form_telephone": "Votre téléphone",
+    "form_message": "Votre message",
     "form_cta": "Envoyer la demande"
   },
   "footer": {

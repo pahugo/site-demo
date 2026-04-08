@@ -77,6 +77,13 @@ body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; l
 .stat strong { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
 .stat span { font-size: 0.85rem; color: var(--text-muted); }
 
+/* Équipe */
+.equipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.equipe-card { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius); padding: 2rem; text-align: center; box-shadow: var(--shadow); }
+.equipe-avatar { width: 64px; height: 64px; background: rgba(245,158,11,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 1rem; }
+.equipe-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.equipe-card p { color: var(--text-muted); font-size: 0.875rem; }
+
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
 .contact-info h2 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
