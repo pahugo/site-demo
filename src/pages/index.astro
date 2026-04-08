@@ -75,7 +75,7 @@ import content from '../../content.json'
     <div class="container apropos-grid">
       <div class="apropos-text">
         <h2>{content.apropos.titre}</h2>
-        <p>{content.apropos.texte}</p>
+        <p set:html={content.apropos.texte} />
         <div class="apropos-stats">
           <div class="stat"><strong>{content.apropos.experience}</strong><span>d'expérience</span></div>
           <div class="stat"><strong>{content.apropos.clients}</strong><span>clients satisfaits</span></div>
